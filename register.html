@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Auth System</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top left,#5b21b6,#0f172a 40%),
+    radial-gradient(circle at bottom right,#2563eb,#020617 50%);
+
+    overflow:hidden;
+}
+
+/* Floating Glow */
+body::before{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#6d28d9;
+    border-radius:50%;
+    filter:blur(150px);
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(150px);
+    bottom:-100px;
+    right:-100px;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+}
+
+.register-card{
+    width:420px;
+
+    padding:40px;
+
+    background:rgba(255,255,255,0.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.4);
+
+    text-align:center;
+
+    animation:fadeUp 1s ease;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+
+    margin:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #3b82f6);
+
+    color:white;
+    font-size:32px;
+
+    margin-bottom:20px;
+}
+
+.register-card h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+.register-card p{
+    color:#b8c1d1;
+    margin-bottom:30px;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+
+    margin-bottom:18px;
+
+    background:rgba(255,255,255,0.06);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    border-radius:14px;
+
+    padding:15px;
+}
+
+.input-box i{
+    color:#8b5cf6;
+    font-size:18px;
+}
+
+.input-box input{
+    width:100%;
+    background:none;
+    border:none;
+    outline:none;
+
+    color:white;
+    padding-left:12px;
+    font-size:15px;
+}
+
+.input-box input::placeholder{
+    color:#aab3c5;
+}
+
+.input-box:focus-within{
+    border-color:#8b5cf6;
+    box-shadow:0 0 15px rgba(139,92,246,.4);
+}
+
+button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:14px;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+    135deg,
+    #7c3aed,
+    #2563eb);
+
+    color:white;
+    font-size:16px;
+    font-weight:600;
+
+    margin-top:10px;
+
+    transition:.4s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,.5);
+}
+
+.divider{
+    margin:25px 0;
+    position:relative;
+}
+
+.divider::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+
+    width:100%;
+    height:1px;
+
+    background:rgba(255,255,255,.1);
+}
+
+.divider span{
+    background:#111827;
+    color:#9ca3af;
+
+    padding:0 15px;
+    position:relative;
+}
+
+.login-link{
+    color:#cbd5e1;
+}
+
+.login-link a{
+    color:#8b5cf6;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-link a:hover{
+    color:#3b82f6;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:500px){
+
+.register-card{
+    width:90%;
+    padding:30px;
+}
+
+}
+    </style>
+
+    
+<div class="container">
+<form action="/register" method="POST">
+
+    <div class="input-box">
+        <i class="fas fa-user"></i>
+        <input type="text" name="username" placeholder="Username" required>
+    </div>
+
+    <div class="input-box">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="input-box">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+
+    <button type="submit">
+        Create Account
+    </button>
+
+
+</form>
+</div>
+<script>
+    function logout(){
+
+    localStorage.removeItem("token");
+
+    localStorage.setItem(
+        "logoutSuccess",
+        "true"
+    );
+
+    window.location.href =
+    "/register.html";
+}
+
+</script>
+</body>
+</html>

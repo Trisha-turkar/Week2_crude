@@ -1,0 +1,8 @@
+use employee_db;
+
+select * from employees;
+truncate table employees ;
+insert into employees(id, name, email, department, salary)
+values (1,"Trisha","trishaturkar66@gmail.com","IT",700000);
+
+
